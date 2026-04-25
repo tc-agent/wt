@@ -341,7 +341,9 @@ namespace rapidxml
       char entity[9];
       bool entity_ok = false;
       for (unsigned i = 0; i < 9; ++i)
-	if (src[1 + i] == ';') {
+	if (src[1 + i] == '\0') {
+	  break;
+	} else if (src[1 + i] == ';') {
 	  entity[i] = 0;
 	  entity_ok = true;
 	  break;
